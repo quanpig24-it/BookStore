@@ -32,8 +32,7 @@ CREATE TABLE SanPham (
     CONSTRAINT FK_SanPham_TacGia FOREIGN KEY (maTG) REFERENCES TacGia(maTG)
 );
 
--- 4. Bảng Users (Sửa lỗi ngoặc vuông bằng cách dùng dấu backtick hoặc đổi tên)
--- Mình đổi thành 'NguoiDung' để bạn chạy không bao giờ bị lỗi từ khóa
+-- 4. Bảng Users 
 CREATE TABLE NguoiDung (
     maUser INT AUTO_INCREMENT PRIMARY KEY,
     tenDangNhap VARCHAR(50) NOT NULL UNIQUE,
@@ -71,21 +70,20 @@ CREATE TABLE ChiTietDonHang (
     CONSTRAINT FK_ChiTiet_SanPham FOREIGN KEY (maSP) REFERENCES SanPham(maSP)
 );
 
--- Dữ liệu mẫu Thể loại
+
 INSERT INTO TheLoai (tenTL) VALUES  
 ('Khoa học - Viễn tưởng'),  
 ('Tâm lý - Kỹ năng sống'), 
 ('Kiến thức - Học thuật');
 
--- Dữ liệu mẫu Tác giả (Giữ nguyên text của Quan, thêm cột anhTacGia là NULL)
+
 INSERT INTO TacGia (tenTG, tieuSu) VALUES  
 ('Dale Carnegie', 'Dale Carnegie là nhà văn, diễn giả người Mỹ, tác giả cuốn “Đắc Nhân Tâm”. Ông được xem là người tiên phong trong lĩnh vực giao tiếp, nghệ thuật ứng xử và phát triển bản thân, truyền cảm hứng cho hàng triệu người trên thế giới.'),
 ('Daniel Kahneman', 'Daniel Kahneman là nhà tâm lý học đoạt giải Nobel Kinh tế năm 2002. Ông nổi tiếng với các nghiên cứu về tư duy, ra quyết định và “phi lý trí” trong hành vi con người, là tác giả của cuốn “Thinking, Fast and Slow”.'),
 ('Haruki Murakami', 'Haruki Murakami là tiểu thuyết gia Nhật Bản nổi tiếng với phong cách siêu thực và triết lý. Các tác phẩm như “Rừng Na Uy” hay “Kafka bên bờ biển” đã giúp ông trở thành một trong những cây bút đương đại được yêu thích nhất thế giới.'),
 ('Marie Kondo', 'Marie Kondo là chuyên gia người Nhật nổi tiếng toàn cầu về nghệ thuật sắp xếp và lối sống tối giản. Bà là tác giả của cuốn “The Life-Changing Magic of Tidying Up”, khuyến khích con người chỉ giữ lại những gì mang lại niềm vui thật sự.');
 
--- Dữ liệu mẫu Sản phẩm (Giữ nguyên toàn bộ nội dung Quan đã viết)
--- Các cột mới (soLuong, namXuatBan...) sẽ tự động để trống
+
 INSERT INTO SanPham (tenSP, gia, anh, moTa, maTL, maTG) VALUES
 ('Phi lí trí', 120000, 'img/product/anh_sach_1.png', 'Cuốn sách khám phá những hành vi tưởng chừng vô lý nhưng lại rất con người của chúng ta trong các quyết định thường ngày. Tác phẩm giúp bạn hiểu rõ hơn về tâm lý, từ đó đưa ra lựa chọn thông minh hơn trong công việc và cuộc sống.', 2, 1),
 ('Lối sống tối giản của người nhật', 95000, 'img/product/anh_sach_2.png', 'Cuốn sách chia sẻ triết lý sống tối giản của người Nhật, giúp bạn dọn bỏ những thứ không cần thiết, sắp xếp cuộc sống gọn gàng hơn và tìm lại sự cân bằng, hạnh phúc giữa nhịp sống bận rộn.', 2, 2),
